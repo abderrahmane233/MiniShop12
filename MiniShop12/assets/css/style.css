@@ -1,0 +1,147 @@
+/* ==========================================================
+   assets/css/style.css - Styles de MiniShop (thèmes clair / sombre)
+   ========================================================== */
+
+/* Variables du thème clair (par défaut) */
+body.theme-clair {
+    --fond: #f4f6fa;
+    --fond-carte: #ffffff;
+    --texte: #1f2937;
+    --texte-doux: #6b7280;
+    --bordure: #d9dee7;
+    --principal: #2563eb;
+    --principal-texte: #ffffff;
+    --danger: #dc2626;
+    --succes-fond: #dcfce7;
+    --succes-texte: #166534;
+    --erreur-fond: #fee2e2;
+    --erreur-texte: #991b1b;
+}
+
+/* Variables du thème sombre */
+body.theme-sombre {
+    --fond: #111827;
+    --fond-carte: #1f2937;
+    --texte: #f3f4f6;
+    --texte-doux: #9ca3af;
+    --bordure: #374151;
+    --principal: #60a5fa;
+    --principal-texte: #0b1220;
+    --danger: #f87171;
+    --succes-fond: #14532d;
+    --succes-texte: #bbf7d0;
+    --erreur-fond: #7f1d1d;
+    --erreur-texte: #fecaca;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+a { color: var(--principal); }
+
+.conteneur {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ----- En-tête et menu ----- */
+.entete {
+    background: var(--fond-carte);
+    border-bottom: 1px solid var(--bordure);
+    padding: 10px 0;
+}
+.entete-contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 14px; flex: 1; }
+.menu a { text-decoration: none; }
+.outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nom-utilisateur { color: var(--texte-doux); }
+.formulaire-en-ligne { display: flex; align-items: center; gap: 6px; margin: 0; }
+
+/* ----- Boutons ----- */
+.bouton {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--principal);
+    border-radius: 6px;
+    background: var(--principal);
+    color: var(--principal-texte);
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bouton-secondaire { background: transparent; color: var(--principal); }
+.bouton-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.bouton:hover { opacity: 0.85; }
+
+/* ----- Messages ----- */
+.message { padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
+.message-succes { background: var(--succes-fond); color: var(--succes-texte); }
+.message-erreur { background: var(--erreur-fond); color: var(--erreur-texte); }
+
+/* ----- Catalogue ----- */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+}
+.carte, .detail-produit, .bloc-commande, .formulaire {
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 16px;
+}
+.carte h2 { font-size: 1.1rem; margin-top: 0; }
+.description { color: var(--texte-doux); min-height: 3em; }
+.prix { font-weight: bold; font-size: 1.1rem; }
+.astuce { color: var(--texte-doux); font-size: 0.9rem; }
+.vide { color: var(--texte-doux); font-style: italic; }
+.consultes { margin-top: 30px; }
+
+/* ----- Formulaires ----- */
+.formulaire { max-width: 460px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.formulaire-recherche { display: flex; gap: 8px; margin: 14px 0; }
+.formulaire-recherche input { flex: 1; }
+input[type="text"], input[type="email"], input[type="password"],
+input[type="search"], input[type="number"], textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 1rem;
+    font-family: inherit;
+}
+.case { display: flex; align-items: center; gap: 8px; }
+.champ-quantite { width: 70px; }
+
+/* ----- Tableaux ----- */
+.tableau-defilant { overflow-x: auto; }
+.tableau { width: 100%; border-collapse: collapse; background: var(--fond-carte); }
+.tableau th, .tableau td { padding: 10px; border: 1px solid var(--bordure); text-align: left; }
+.cellule-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cellule-actions form { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.bloc-commande { margin-bottom: 20px; }
+.bloc-commande small { color: var(--texte-doux); font-weight: normal; font-size: 0.85rem; }
+
+/* ----- Pied de page ----- */
+.pied { margin-top: 40px; padding: 18px 0; text-align: center; color: var(--texte-doux); border-top: 1px solid var(--bordure); }
